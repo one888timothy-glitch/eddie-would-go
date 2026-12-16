@@ -1,0 +1,8 @@
+Station,Island,Location,WaveHeight_ft,PeakPeriod_sec,SwellDirection_deg,SeaSurfaceTemp_F,DataType,Source,Retrieved
+51201,Oahu,Waimea Bay,6.76,11.1,330,78.6,Observed buoy snapshot,PacIOOS active wave buoy observations,2026-12-16
+51202,Oahu,Mokapu,8.73,7.7,48,80.1,Observed buoy snapshot,PacIOOS active wave buoy observations,2026-12-16
+51212,Oahu,Barbers Point Kalaeloa,3.25,10.5,299,80.1,Observed buoy snapshot,PacIOOS active wave buoy observations,2026-12-16
+51206,Hawaii,Hilo,7.87,8.3,34,80.6,Observed buoy snapshot,PacIOOS active wave buoy observations,2026-12-16
+51001,Hawaii,Northwestern Hawaii One,10.5,11,90,,Observed buoy snapshot,BuoyBoy NOAA NDBC station listing,2026-12-16
+51004,Hawaii,Southeast Hawaii,10.2,11,70,,Observed buoy snapshot,BuoyBoy NOAA NDBC station listing,2026-12-16
+51003,Hawaii,Western Hawaii,7.9,8,70,,Observed buoy snapshot,BuoyBoy NOAA NDBC station listing,2026-12-16
