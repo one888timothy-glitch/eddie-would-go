@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Big Wave Run — Eddie Would Go</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/site.css"></head>
+<body class="game-page"><div class="topline"><span>HAWAIʻI · NORTH SHORE</span><span>ARCADE / 04</span></div><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">EWG</span><span>EDDIE WOULD GO<span class="brand-dot">.</span></span></a><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="main-nav"><a href="index.html">HOME</a><a href="story.html">THE STORY</a><a class="active" href="game.html">BIG WAVE RUN</a><a href="resume.html">PROFILE</a></nav></header>
+<main class="game-wrap"><div class="game-intro"><p class="eyebrow">THE NORTH SHORE ARCADE</p><h1>BIG WAVE<br><em>RUN.</em></h1><p>One surfer. Endless swell. Watch for sharks and crowded lineups. How long can you stay on the face?</p></div>
+<div class="game-shell"><div class="game-hud"><div><span class="hud-label">SCORE</span><strong id="score">00000</strong></div><div><span class="hud-label">BEST</span><strong id="best">00000</strong></div><div class="game-status" id="status">READY TO DROP IN</div></div>
+<div class="canvas-wrap"><canvas id="surfGame" width="900" height="360" aria-label="Big Wave Run game. Press space or tap jump to avoid sharks and other surfers."></canvas><div class="game-overlay" id="overlay"><span class="overlay-kicker">THE SET IS COMING</span><h2>EDDIE WOULD GO.</h2><p>Jump the sharks. Dodge the lineup. Stay on your board.</p><button id="startBtn" class="button button-light">DROP IN ↗</button></div></div>
+<div class="game-controls"><span><kbd>SPACE</kbd> / <kbd>↑</kbd> JUMP</span><span>DOUBLE TAP NOT REQUIRED</span><button id="jumpBtn" class="button button-outline">JUMP</button></div></div>
+<div class="game-footnote"><span>BUILT FOR FUN. RESPECT THE REAL OCEAN.</span><a href="story.html">READ EDDIE'S STORY →</a></div></main>
+<footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark">EWG</span><span>EDDIE WOULD GO<span class="brand-dot">.</span></span></a><span>ARCADE MODE · NOT A REAL SURF SIMULATOR</span><span>© 2026</span></footer>
+<script>
+(() => {
+const canvas=document.getElementById('surfGame'),ctx=canvas.getContext('2d'),overlay=document.getElementById('overlay'),startBtn=document.getElementById('startBtn'),jumpBtn=document.getElementById('jumpBtn'),scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),statusEl=document.getElementById('status');
+let running=false,over=false,score=0,best=Number(localStorage.getItem('bigWaveRunBest')||0),speed=5,frame=0,obstacles=[],foam=0;
+const surfer={x:112,y:248,w:44,h:48,vy:0,jumping:false};
+bestEl.textContent=String(best).padStart(5,'0');
+function reset(){score=0;speed=5;frame=0;obstacles=[];surfer.y=248;surfer.vy=0;surfer.jumping=false;over=false;running=true;overlay.classList.add('hidden');statusEl.textContent='IN THE LINEUP';last=0;requestAnimationFrame(loop)}
+function jump(){if(!running||surfer.jumping)return;surfer.vy=-14;surfer.jumping=true}
+function rounded(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function drawScene(){
+const g=ctx.createLinearGradient(0,0,0,360);g.addColorStop(0,'#9cc8c5');g.addColorStop(.48,'#287b89');g.addColorStop(1,'#082f42');ctx.fillStyle=g;ctx.fillRect(0,0,900,360);
+ctx.fillStyle='rgba(255,255,255,.14)';for(let i=0;i<7;i++){let x=((i*173-frame*speed*.12)%1100+1100)%1100-100;ctx.beginPath();ctx.ellipse(x,90+i*22,90,3,0,0,Math.PI*2);ctx.fill()}
+ctx.fillStyle='#0c5267';ctx.beginPath();ctx.moveTo(0,250);ctx.bezierCurveTo(150,190,240,220,340,248);ctx.bezierCurveTo(520,300,670,178,900,220);ctx.lineTo(900,360);ctx.lineTo(0,360);ctx.fill();
+ctx.fillStyle='#d9f0e8';ctx.beginPath();ctx.moveTo(0,252);ctx.bezierCurveTo(120,203,180,224,260,246);ctx.bezierCurveTo(380,282,520,270,650,230);ctx.bezierCurveTo(760,195,840,198,900,213);ctx.lineTo(900,233);ctx.bezierCurveTo(740,222,600,306,450,292);ctx.bezierCurveTo(250,276,140,245,0,280);ctx.fill();
+ctx.fillStyle='rgba(255,255,255,.22)';for(let i=0;i<28;i++){let x=(i*53-frame*speed*.7)%940;ctx.fillRect(x,286+(i%4)*13,22,2)}
+ctx.fillStyle='#f2f0e8';ctx.fillRect(0,326,900,34);ctx.fillStyle='#d5e5df';ctx.fillRect(0,326,900,4);
+}
+function drawSurfer(){ctx.save();ctx.translate(surfer.x,surfer.y);ctx.fillStyle='#f2eee3';ctx.beginPath();ctx.ellipse(22,43,28,5,-.08,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#172a2d';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(19,27);ctx.lineTo(30,40);ctx.moveTo(20,27);ctx.lineTo(9,40);ctx.moveTo(19,14);ctx.lineTo(8,26);ctx.moveTo(20,14);ctx.lineTo(31,23);ctx.stroke();ctx.fillStyle='#c75b3f';ctx.beginPath();ctx.arc(20,8,8,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e6b08b';ctx.beginPath();ctx.arc(20,8,5,0,Math.PI*2);ctx.fill();ctx.restore()}
+function drawObstacle(o){ctx.save();ctx.translate(o.x,o.y);if(o.type==='shark'){ctx.fillStyle='#435b61';ctx.beginPath();ctx.moveTo(0,17);ctx.quadraticCurveTo(22,-2,52,16);ctx.quadraticCurveTo(28,36,0,17);ctx.fill();ctx.beginPath();ctx.moveTo(20,4);ctx.lineTo(30,-11);ctx.lineTo(37,9);ctx.fill();ctx.beginPath();ctx.moveTo(38,17);ctx.lineTo(53,5);ctx.lineTo(48,22);ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(12,14,3,3)}else{ctx.fillStyle='#f1e7d1';ctx.beginPath();ctx.ellipse(22,27,25,4,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#182d35';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(20,6);ctx.lineTo(20,24);ctx.moveTo(20,12);ctx.lineTo(7,20);ctx.moveTo(20,12);ctx.lineTo(34,20);ctx.stroke();ctx.fillStyle='#e8b18a';ctx.beginPath();ctx.arc(20,3,6,0,Math.PI*2);ctx.fill()}ctx.restore()}
+function endGame(){running=false;over=true;statusEl.textContent='WIPEOUT';if(score>best){best=score;localStorage.setItem('bigWaveRunBest',best);bestEl.textContent=String(best).padStart(5,'0')}overlay.innerHTML='<span class="overlay-kicker">WASHED OUT</span><h2>THE OCEAN WINS.</h2><p>Score: '+score+' · Best: '+best+'</p><button id="restartBtn" class="button button-light">PADDLE BACK OUT ↗</button>';overlay.classList.remove('hidden');document.getElementById('restartBtn').addEventListener('click',reset)}
+let last=0;
+function loop(t){if(!running)return;let dt=Math.min((t-last)/16.67||1,2);last=t;frame+=dt;score+=Math.floor(dt);speed=Math.min(5+score/500,12);surfer.vy+=.72*dt;surfer.y+=surfer.vy*dt;if(surfer.y>=248){surfer.y=248;surfer.vy=0;surfer.jumping=false}
+if(frame%Math.max(42,Math.floor(92-speed*3))<dt){const type=Math.random()>.46?'shark':'surfer';obstacles.push({x:930,y:type==='shark'?280:268,type,w:type==='shark'?52:48,h:40})}
+obstacles.forEach(o=>o.x-=speed*dt);obstacles=obstacles.filter(o=>o.x>-80);
+drawScene();obstacles.forEach(drawObstacle);drawSurfer();scoreEl.textContent=String(score).padStart(5,'0');
+for(const o of obstacles){const a={x:surfer.x+7,y:surfer.y+5,w:30,h:38},b={x:o.x+5,y:o.y-3,w:o.w-10,h:o.h};if(a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y){endGame();return}}
+requestAnimationFrame(loop)}
+function idle(){drawScene();drawSurfer();ctx.fillStyle='rgba(5,20,25,.18)';ctx.fillRect(0,0,900,360)}
+idle();startBtn.addEventListener('click',reset);jumpBtn.addEventListener('click',jump);canvas.addEventListener('pointerdown',()=>{if(running)jump()});document.addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();if(!running&&!over)reset();else jump()}});
+})();
+</script></body></html>
