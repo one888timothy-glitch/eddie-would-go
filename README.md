@@ -19,7 +19,7 @@ A surf-editorial website and personal project built around Hawaiian big-wave sur
    https://one888timothy-glitch.github.io/eddie-would-go/
 
 ## Tableau Public requirement — publishing step still needed
-The CSV in `data/wave-observations.csv` is a dated snapshot of publicly displayed Pacific Islands Ocean Observing System buoy observations, prepared as a starter dataset. It is not a live feed. To finish the assignment's *Tableau* requirement:
+The CSV in `data/wave-observations.csv` currently contains **illustrative sample values only**, not verified buoy observations. Do not present or analyze these numbers as real measurements. Replace them with actual downloaded PacIOOS or NOAA NDBC observations and record retrieval dates/source URLs before publishing a Tableau workbook. To finish the assignment's *Tableau* requirement:
 1. Open Tableau Public and connect to this CSV (download it from the repository).
 2. Create a dashboard with wave height by station and peak period by station; add filters for island and station.
 3. Publish to your Tableau Public profile.
